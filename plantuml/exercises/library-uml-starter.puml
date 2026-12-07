@@ -23,19 +23,34 @@ hide empty members
 abstract class Item {
   - title : String
   - catalogueNumber : String
-  - LoanPeriod : int
   + getTitle() : String
   + getCatalogueNumber() : String
+}
+
+class DVD {
+  - title : String
+  - catalogueNumber : String
+  + getTitle() : String
+  + getCatalogueNumber() : String
+  - LoanPeriod : int
+  + getLoanPeriod() : int
+}
+class Books {
+  - title : String
+  - catalogueNumber : String
+  + getTitle() : String
+  + getCatalogueNumber() : String
+  - LoanPeriod : int
   + getLoanPeriod() : int
 }
 
-class DVD {}
-class Books {}
+interface Borrowable {
+  - LoanPeriod : int
+  + getLoanPeriod() : int
+}
 
-interface Borrowable {}
 
-
-class Member {
+class User {
   - memberNumber : String
   + getMemberNumber() : String 
   + placeHold(Item)
@@ -43,6 +58,10 @@ class Member {
 }
 
 class Librarian {
+  - memberNumber : String
+  + getMemberNumber() : String 
+  + placeHold(Item)
+  + borrowItem(Item) 
   + addItem(Item)
   + waiveFees(Member)
 }
@@ -57,10 +76,12 @@ class Hold {
 class ItemHandler {
   - Holds : Map<String, Hold>
   + getHolds() : Map<String, Hold>
-  + tryAddHold(String) : boolean
+  + tryAddHold(String, User) : boolean
 }
 
-Item <|.. Borrowable
+Member <|-- Librarian
+Borrowable <|.. DVD
+Borrowable <|.. Book
 Item <|-- DVD
 Item <|-- Book
 
